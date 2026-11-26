@@ -1,0 +1,2 @@
+# Raw benchmark logs (append-only).
+# Save with: go test -bench . -benchmem -count 5 ./... | tee results/YYYY-MM-DD-slug.txt
