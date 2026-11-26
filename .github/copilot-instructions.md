@@ -14,3 +14,4 @@
 - メモ・報告は Markdown、予稿は LaTeX。slides は Google Slides のため本リポジトリでは扱わない
 - 実験条件 (Go version、CPU、OS、`-count`) を NOTE.md と results ログに残す
 - Consensus MCP は Free プラン (月30コール) のため、検索は `consensus-search` skill 経由でのみ行う
+- このリポジトリは実験リポジトリのため、作業ブランチを切らず全てのコミットを `main` に直接積み、プッシュまで行う
