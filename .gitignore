@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+
+# Go build output
+bin/
+dist/
+main
+
+# Go test artifacts
+coverage.out
+coverage.html
+*.test
+*.out
+
+# Workspace checksums
+go.work.sum
+
+# dotenv environment variable files
+.env
+.env.*
+
+# LaTeX build artifacts
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# macOS
+.DS_Store
+
+# vscode setting folder (keep MCP config only)
+.vscode/*
+!.vscode/mcp.json

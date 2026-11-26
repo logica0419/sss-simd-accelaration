@@ -1,0 +1,96 @@
+version: 3
+
+vars:
+  GO_PACKAGES: ./... ./tools/...
+
+tasks:
+  check-binary:
+    desc: Check if the binary exists
+    internal: true
+    silent: true
+    cmds:
+      - |
+        if ! (type {{.BINARY}} >/dev/null 2>&1); then
+          echo "Install \"{{if .ALT_NAME}}{{.ALT_NAME}}{{else}}{{.BINARY}}{{end}}\" and rerun this task."
+          echo {{.INSTALL_DOC}}
+          exit 1
+        fi
+
+  tidy:
+    desc: Tidy
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go mod tidy
+
+  lint:
+    desc: Lint
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go tool golangci-lint run {{.GO_PACKAGES}}
+
+  lint-fix:
+    desc: Lint with fix
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go tool golangci-lint run --fix {{.GO_PACKAGES}}
+
+  format:
+    desc: Format
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go tool golangci-lint fmt {{.GO_PACKAGES}}
+
+  test:
+    desc: Test
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go test {{.GO_PACKAGES}}
+
+  bench:
+    desc: Run benchmarks and save raw log
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go test -bench . -benchmem -count 5 ./experiments/... | tee experiments/results/{{.LOG_NAME}}
+
+  coverage:
+    desc: Coverage
+    deps:
+      - task: check-binary
+        vars:
+          BINARY: go
+          INSTALL_DOC: https://go.dev/doc/install
+    cmds:
+      - go test -covermode=atomic -coverprofile=coverage.out ./...
+      - go tool cover -func=coverage.out
+
+  default:
+    desc: Run tidy, lint-fix, format, and test
+    cmds:
+      - task: tidy
+      - task: lint-fix
+      - task: format
+      - task: test
