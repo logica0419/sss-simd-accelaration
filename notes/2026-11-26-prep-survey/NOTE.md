@@ -70,6 +70,16 @@
 - 非SIMD高速化研究の活用
   - baseline・設計判断への直接利用
   - SIMD×算法×並列の分解測定自体の新規性
+- Go除外SIMD×SSSの貢献見通し
+  - 初回直接評価としての実証型への限定
+  - 算法新規性としての主張の不可
+  - 検索範囲限定による相対性の留保
+- 並列化所在の整理
+  - スレッド・GPU並列での論文存在
+    - OpenMP near-linear speedupの報告
+    - GPU appealing speedupの報告
+  - SIMD命令直結SSS論文の未検出
+  - 実装存在のRS・GF系への限定
 - 検証済み事実
   - `papers/`への6件保存
   - `go version go1.27.4 darwin/arm64` / `Darwin 27.2.0 arm64` / `Apple M5` / `GOARCH arm64`の実行環境
