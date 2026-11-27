@@ -39,5 +39,6 @@ latexmk -pdf main.tex
 
 ## Rules
 
-- 詳細は `.github/copilot-instructions.md` に従うこと
-- Consensus MCPは Free プラン (月30コール) のため `consensus-search` skill なしに呼ばないこと
+- `.github/copilot-instructions.md` への準拠
+- Consensus MCP利用時の `consensus-search` skill経由
+  - Freeプラン月30コールの制約
