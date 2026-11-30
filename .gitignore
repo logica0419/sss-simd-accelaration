@@ -33,6 +33,5 @@ paper/*.synctex.gz
 # macOS
 .DS_Store
 
-# vscode setting folder (keep MCP config only)
-.vscode/*
-!.vscode/mcp.json
+# vscode setting folder
+.vscode/
